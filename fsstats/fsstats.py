@@ -332,7 +332,7 @@ def _check_params(params):
             if params.ISTABLE:
                 LOGGER.error("Spatial covariance is only available for mass-univariate (--y) analyses.")
                 raise argparse.ArgumentTypeError("Spatial covariance is only available for mass-univariate (--y) analyses.")
-            if not os.path.isfile(params.SURFACE_DIR):
+            if not os.path.isfile(os.path.join(os.path.dirname(params.SURFACE_DIR), f"{params.HEMI}.sphere")):
                 LOGGER.error("Spatial covariance requires --surface to resolve to an anatomical surface file (e.g. lh.white).")
                 raise argparse.ArgumentTypeError(
                     "Spatial covariance requires --surface to resolve to an anatomical surface file (e.g. lh.white)."
