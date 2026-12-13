@@ -431,7 +431,7 @@ def _run_lme_estimation(params):
         pd.DataFrame.from_dict(betas, orient="index").to_csv(os.path.join(params.GLMDIR, 'beta.txt'), sep=" ", header=False)
     elif params.SPATIAL_COVARIANCE:
         LOGGER.info("Running mass-univariate analysis with spatial covariance")
-        anat_coords, _ = read_surface(params.SURFACE_DIR)
+        anat_coords, _ = read_surface(os.path.join(params.SURFACE_DIR, "surf", f"{params.HEMI}.sphere"))
         sphere_coords, sphere_faces = read_surface(os.path.join(params.SURFACE_DIR, "surf", f"{params.HEMI}.sphere"))
         stats, regions = fit_spatial(
             X=params.X,
