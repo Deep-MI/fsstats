@@ -338,13 +338,7 @@ def _check_params(params):
                 raise argparse.ArgumentTypeError(
                     "Spatial covariance requires --surface to resolve to an anatomical surface file (e.g. lh.sphere)."
                 )
-            sphere = os.path.join(params.SURFACE_DIR, "surf", f"{params.HEMI}.sphere")
-            if not os.path.exists(sphere):
-                LOGGER.error(f"Spherical surface {sphere} could not be found; required for spatial covariance.")
-                raise argparse.ArgumentTypeError(
-                    f"Spherical surface {sphere} could not be found; required for spatial covariance."
-                )
-            params.SPHERE_DIR = sphere
+            params.SPHERE_DIR = params.SURFACE_DIR
 
         # skip estimation
         # estimates.pkl must exist in glmdir
@@ -438,7 +432,7 @@ def _run_lme_estimation(params):
     elif params.SPATIAL_COVARIANCE:
         LOGGER.info("Running mass-univariate analysis with spatial covariance")
         anat_coords, _ = read_surface(params.SURFACE_DIR)
-        sphere_coords, sphere_faces = read_surface(params.SPHERE_DIR)
+        sphere_coords, sphere_faces = read_surface(os.path.join(params.SURFACE_DIR, "surf", f"{params.HEMI}.sphere"))
         stats, regions = fit_spatial(
             X=params.X,
             Y=params.Y,
