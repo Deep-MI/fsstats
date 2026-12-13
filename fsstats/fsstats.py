@@ -334,10 +334,11 @@ def _check_params(params):
                 raise argparse.ArgumentTypeError("Spatial covariance is only available for mass-univariate (--y) analyses.")
             if not os.path.isfile(os.path.join(os.path.dirname(params.SURFACE_DIR), "surf", f"{params.HEMI}.sphere")):
                 LOGGER.error("Spatial covariance requires --surface to resolve to an anatomical surface file (e.g. lh.sphere).")
+                LOGGER.error(f"{os.path.join(os.path.dirname(params.SURFACE_DIR), "surf", f"{params.HEMI}.sphere")} does not exist.")
                 raise argparse.ArgumentTypeError(
                     "Spatial covariance requires --surface to resolve to an anatomical surface file (e.g. lh.sphere)."
                 )
-            sphere = os.path.join(os.path.dirname(params.SURFACE_DIR), f"{params.HEMI}.sphere")
+            sphere = os.path.join(os.path.dirname(params.SURFACE_DIR), "surf", f"{params.HEMI}.sphere")
             if not os.path.exists(sphere):
                 LOGGER.error(f"Spherical surface {sphere} could not be found; required for spatial covariance.")
                 raise argparse.ArgumentTypeError(
